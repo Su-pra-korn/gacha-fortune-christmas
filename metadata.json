@@ -1,0 +1,6 @@
+{
+  "name": "คำทำนายคริสต์มาส",
+  "description": "เว็บแอปสุ่มคำทำนายธีมคริสต์มาสสไตล์มินิมอลโทนสีพาสเทล พร้อมปุ่มรองเท้าคริสต์มาสสีแดงและแอนิเมชันเขย่าก่อนเปิดคำทำนาย",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
