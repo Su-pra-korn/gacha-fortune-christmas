@@ -6,7 +6,7 @@
     <title>คำทำนายคริสต์มาส</title>
     <meta
       name="description"
-      content="เว็บแอปสุ่มคำทำนายธีมคริสต์มาสสไตล์มินิมอลโทนสีพาสเทล พร้อมปุ่มรองเท้าคริสต์มาสสีแดงและแอนิเมชันเขย่าก่อนเปิดคำทำนาย"
+      content="เว็บแอปสุ่มคำทำนายธีมคริสต์มาสสไตล์มินิมอลโทนสีพาสเทล พร้อมปุ่มรองเท้าคริสต์มาสสีแดง แอนิเมชันเขย่า และแชร์การ์ด 9:16"
     />
     <meta property="og:title" content="คำทำนายคริสต์มาส" />
     <meta
@@ -21,10 +21,2180 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --font-serif-thai: "Noto Serif Thai", Georgia, serif;
+        --font-sans-thai: "IBM Plex Sans Thai", "Sarabun", "Thonburi", system-ui, -apple-system, sans-serif;
+
+        --snow-cream: #FCF8F1;
+        --paper-white: #FFFFFF;
+        --cream-tint: #F5EDE0;
+        --border-warm: #E5DDD0;
+        --border-button: #DFD6C7;
+        --pine-deep: #2B4739;
+        --pine-muted: #567363;
+        --pine-soft: #4D6A5A;
+        --pine-whisper: #6B8576;
+        --pine-footer: #7B9082;
+        --sage-soft: #96B99E;
+        --sage-mist: #DFECE1;
+        --berry-red: #C84B4B;
+        --berry-red-hover: #B43F3F;
+        --berry-pastel: #DF6E6E;
+        --berry-blush: #F7DFDC;
+        --star-yellow: #EAC56A;
+        --star-soft: #F9ECC8;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--snow-cream);
+        color: var(--pine-deep);
+        font-family: var(--font-sans-thai);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      button {
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      /* App Shell */
+      .app-shell {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--snow-cream);
+        color: var(--pine-deep);
+      }
+
+      /* Festive Backdrop */
+      .backdrop {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        user-select: none;
+        z-index: 0;
+      }
+
+      .backdrop-glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 44%,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(252, 248, 241, 0.4) 55%,
+          rgba(245, 237, 224, 0.55) 100%
+        );
+      }
+
+      .branch {
+        position: absolute;
+        top: -24px;
+        width: 128px;
+        opacity: 0.5;
+      }
+
+      .branch-left {
+        left: -32px;
+      }
+
+      .branch-right {
+        right: -32px;
+      }
+
+      .snow-hills {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 80px;
+        opacity: 0.85;
+      }
+
+      .snow-dot {
+        position: absolute;
+        top: 0;
+        border-radius: 9999px;
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        animation: snow-drift var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite;
+      }
+
+      /* Top Header */
+      .site-header {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 20px 20px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-btn {
+        font-family: var(--font-serif-thai);
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--pine-deep);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px 6px;
+        transition: color 0.15s ease;
+      }
+
+      .brand-btn:hover {
+        color: #B84141;
+      }
+
+      .brand-btn:focus-visible {
+        outline: 2px solid var(--berry-red);
+        outline-offset: 2px;
+      }
+
+      .sound-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--pine-soft);
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .sound-btn:hover {
+        color: var(--pine-deep);
+        background-color: rgba(255, 255, 255, 0.75);
+        border-color: var(--border-warm);
+      }
+
+      .sound-btn:focus-visible {
+        outline: 2px solid var(--pine-muted);
+        outline-offset: 2px;
+      }
+
+      .sound-label {
+        display: none;
+      }
+
+      .icon-svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      /* Main Centered Stage */
+      .main-stage {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        width: 100%;
+        max-width: 896px;
+        margin: 0 auto;
+        padding: 24px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Idle / Shaking View */
+      .intro-stage {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .kicker {
+        margin: 0 0 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #62836E;
+      }
+
+      .hero-title {
+        margin: 0 0 12px;
+        font-family: var(--font-serif-thai);
+        font-size: 1.875rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--pine-deep);
+        max-width: 576px;
+        text-wrap: balance;
+      }
+
+      .hero-subtitle {
+        margin: 0 0 24px;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: var(--pine-muted);
+        max-width: 448px;
+      }
+
+      /* Christmas Boot Interactive Area */
+      .boot-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparkles-layer {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparkles-svg {
+        width: 288px;
+        height: 288px;
+        overflow: visible;
+      }
+
+      .boot-button {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 24px;
+        padding: 12px;
+        cursor: pointer;
+        transition: transform 0.2s ease-out;
+      }
+
+      .boot-button:hover:not(:disabled) {
+        transform: translateY(-6px) scale(1.02);
+      }
+
+      .boot-button:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .boot-button:disabled {
+        cursor: wait;
+      }
+
+      .boot-button:focus-visible {
+        outline: 2px solid var(--berry-red);
+        outline-offset: 4px;
+      }
+
+      .boot-svg-holder {
+        display: block;
+      }
+
+      .boot-svg {
+        display: block;
+        width: 256px;
+        height: 274px;
+        filter: drop-shadow(0 14px 24px rgba(158, 64, 58, 0.16));
+      }
+
+      .boot-shadow {
+        pointer-events: none;
+        margin-top: -12px;
+        margin-bottom: 16px;
+        height: 16px;
+        width: 144px;
+        border-radius: 9999px;
+        background-color: rgba(216, 204, 186, 0.6);
+        filter: blur(10px);
+        opacity: 0.85;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+
+      .boot-button.is-shaking .boot-shadow {
+        transform: scaleX(0.9);
+        opacity: 0.6;
+      }
+
+      .boot-hint {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--pine-muted);
+        transition: color 0.15s ease;
+      }
+
+      .boot-button:hover .boot-hint {
+        color: var(--pine-deep);
+      }
+
+      /* Fortune Result Card */
+      .result-stage {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .fortune-section {
+        width: 100%;
+        max-width: 576px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .fortune-card {
+        position: relative;
+        width: 100%;
+        border-radius: 24px;
+        background-color: var(--paper-white);
+        border: 1px solid var(--border-warm);
+        box-shadow: 0 14px 38px rgba(43, 71, 57, 0.07);
+        padding: 32px 24px;
+        text-align: center;
+      }
+
+      .card-dot {
+        pointer-events: none;
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+      }
+
+      .card-dot-tl { top: 16px; left: 16px; background-color: var(--sage-mist); }
+      .card-dot-tr { top: 16px; right: 16px; background-color: var(--berry-blush); }
+      .card-dot-bl { bottom: 16px; left: 16px; background-color: var(--star-soft); }
+      .card-dot-br { bottom: 16px; right: 16px; background-color: var(--sage-mist); }
+
+      .motif-holder {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+
+      .motif-svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .fortune-theme {
+        margin: 0 0 20px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        color: var(--pine-muted);
+      }
+
+      .card-divider {
+        margin: 0 auto 24px;
+        width: 144px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .card-divider-line {
+        height: 1px;
+        flex: 1;
+        background-color: #E7DFD1;
+      }
+
+      .card-divider-diamond {
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+        background-color: var(--star-yellow);
+      }
+
+      .fortune-prose {
+        max-width: 512px;
+        margin: 0 auto;
+        font-family: var(--font-serif-thai);
+        font-size: 1.125rem;
+        line-height: 1.95;
+        font-weight: 500;
+        color: var(--pine-deep);
+        word-break: normal;
+      }
+
+      .fortune-prose p {
+        margin: 0;
+      }
+
+      .fortune-prose p + p {
+        margin-top: 16px;
+      }
+
+      .card-signature {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid #F0E9DC;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        color: var(--pine-whisper);
+      }
+
+      /* Result Action Buttons */
+      .actions-stack {
+        margin-top: 28px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .primary-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 28px;
+        border-radius: 16px;
+        font-size: 1rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      .btn-primary {
+        background-color: var(--berry-red);
+        color: #FFFFFF;
+        box-shadow: 0 8px 20px rgba(200, 75, 75, 0.22);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--berry-red-hover);
+      }
+
+      .btn-primary:focus-visible {
+        outline: 2px solid var(--berry-red);
+        outline-offset: 3px;
+      }
+
+      .btn-secondary {
+        background-color: var(--paper-white);
+        color: var(--pine-deep);
+        border: 1px solid var(--border-button);
+        box-shadow: 0 6px 16px rgba(43, 71, 57, 0.06);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: var(--cream-tint);
+      }
+
+      .btn-secondary:focus-visible {
+        outline: 2px solid var(--pine-muted);
+        outline-offset: 3px;
+      }
+
+      .btn-ghost {
+        min-height: 44px;
+        padding: 8px 20px;
+        border-radius: 12px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--pine-soft);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .btn-ghost:hover {
+        color: var(--pine-deep);
+        background-color: rgba(239, 231, 217, 0.7);
+      }
+
+      .btn-ghost:focus-visible {
+        outline: 2px solid var(--pine-muted);
+        outline-offset: 2px;
+      }
+
+      /* Footer */
+      .site-footer {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--pine-footer);
+      }
+
+      /* Share Modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background-color: rgba(43, 71, 57, 0.38);
+      }
+
+      .modal-panel {
+        position: relative;
+        width: 100%;
+        max-width: 448px;
+        max-height: 92dvh;
+        overflow-y: auto;
+        border-radius: 24px;
+        background-color: var(--snow-cream);
+        border: 1px solid var(--border-warm);
+        box-shadow: 0 24px 60px rgba(43, 71, 57, 0.18);
+        padding: 20px;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-family: var(--font-serif-thai);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--pine-deep);
+      }
+
+      .modal-subtitle {
+        margin: 4px 0 0;
+        font-size: 0.75rem;
+        color: var(--pine-muted);
+      }
+
+      .modal-close {
+        min-height: 44px;
+        min-width: 44px;
+        margin: -8px -8px 0 0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--pine-muted);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .modal-close:hover {
+        color: var(--pine-deep);
+        background-color: rgba(239, 231, 217, 0.7);
+      }
+
+      .modal-close:focus-visible {
+        outline: 2px solid var(--pine-muted);
+        outline-offset: 2px;
+      }
+
+      .preview-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .preview-frame {
+        position: relative;
+        width: 192px;
+        aspect-ratio: 9 / 16;
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: var(--paper-white);
+        border: 1px solid var(--border-warm);
+        box-shadow: 0 10px 28px rgba(43, 71, 57, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .preview-loading {
+        padding: 0 16px;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--pine-whisper);
+      }
+
+      .preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .modal-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .modal-actions .btn {
+        font-size: 0.9375rem;
+      }
+
+      /* Keyframes (Compositor-Only) */
+      @keyframes boot-shake {
+        0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+        12% { transform: translate3d(-6px, -4px, 0) rotate(-11deg) scale(1.04); }
+        26% { transform: translate3d(7px, -6px, 0) rotate(12deg) scale(1.06); }
+        40% { transform: translate3d(-7px, -3px, 0) rotate(-13deg) scale(1.05); }
+        54% { transform: translate3d(7px, -5px, 0) rotate(11deg) scale(1.06); }
+        68% { transform: translate3d(-5px, -2px, 0) rotate(-8deg) scale(1.04); }
+        82% { transform: translate3d(4px, -1px, 0) rotate(5deg) scale(1.02); }
+        100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      }
+
+      @keyframes gentle-float {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -6px, 0); }
+      }
+
+      @keyframes snow-drift {
+        0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+        12% { opacity: 0.75; }
+        88% { opacity: 0.65; }
+        100% { transform: translate3d(18px, 108vh, 0); opacity: 0; }
+      }
+
+      @keyframes card-unfold {
+        0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      @keyframes sparkle-pop {
+        0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+        45% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+        100% { opacity: 0; transform: scale(0.7) translate3d(0, -14px, 0) rotate(24deg); }
+      }
+
+      .animate-boot-shake {
+        animation: boot-shake 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      .animate-gentle-float {
+        animation: gentle-float 3.8s ease-in-out infinite;
+      }
+
+      .animate-card-unfold {
+        animation: card-unfold 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .animate-sparkle-pop {
+        animation: sparkle-pop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-boot-shake,
+        .animate-gentle-float,
+        .snow-dot,
+        .animate-card-unfold,
+        .animate-sparkle-pop {
+          animation: none !important;
+        }
+      }
+
+      /* Tablet & Desktop Responsive Refinements */
+      @media (min-width: 640px) {
+        .branch {
+          top: -12px;
+          width: 208px;
+          opacity: 0.85;
+        }
+        .branch-left { left: -16px; }
+        .branch-right { right: -16px; }
+        .snow-hills { height: 112px; }
+
+        .site-header { padding: 28px 32px 8px; }
+        .brand-btn { font-size: 1.125rem; }
+        .sound-btn { font-size: 0.875rem; }
+        .sound-label { display: inline; }
+
+        .main-stage { padding: 40px 32px; }
+        .kicker { font-size: 0.875rem; }
+        .hero-title { font-size: 2.25rem; }
+        .hero-subtitle { font-size: 1rem; margin-bottom: 32px; }
+
+        .sparkles-svg { width: 320px; height: 320px; }
+        .boot-button { padding: 16px; }
+        .boot-svg { width: 320px; height: 342px; }
+        .boot-shadow { width: 176px; }
+
+        .fortune-card { padding: 44px 40px; }
+        .fortune-theme { font-size: 0.875rem; }
+        .fortune-prose { font-size: 1.35rem; }
+
+        .primary-actions {
+          width: auto;
+          flex-direction: row;
+        }
+        .primary-actions .btn {
+          width: auto;
+        }
+        #draw-again-btn {
+          padding-left: 32px;
+          padding-right: 32px;
+        }
+
+        .modal-overlay { padding: 24px; }
+        .modal-panel { padding: 24px; }
+        .modal-title { font-size: 1.25rem; }
+        .modal-subtitle { font-size: 0.875rem; }
+        .preview-frame { width: 208px; }
+      }
+
+      @media (min-width: 768px) {
+        .branch { width: 256px; }
+        .hero-title { font-size: 2.65rem; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="app-shell">
+      <!-- Minimalist Pastel Christmas Backdrop -->
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop-glow"></div>
+
+        <!-- Top-Left Pine Branch & Hanging Pastel Star -->
+        <svg viewBox="0 0 260 210" fill="none" class="branch branch-left">
+          <path d="M-8 24 C 48 36, 102 68, 168 118" stroke="#6F9579" stroke-width="2.5" stroke-linecap="round" />
+          <g stroke="#8FB798" stroke-width="2.2" stroke-linecap="round">
+            <path d="M24 32 L 52 14" />
+            <path d="M26 34 L 18 68" />
+            <path d="M52 43 L 86 24" />
+            <path d="M54 45 L 44 82" />
+            <path d="M84 58 L 122 42" />
+            <path d="M86 60 L 72 98" />
+            <path d="M114 78 L 154 66" />
+            <path d="M116 80 L 104 118" />
+            <path d="M142 98 L 180 90" />
+            <path d="M144 100 L 136 134" />
+          </g>
+          <path d="M4 72 C 36 86, 62 110, 88 144" stroke="#A8C7AF" stroke-width="2" stroke-linecap="round" />
+          <g stroke="#B8D2BE" stroke-width="1.8" stroke-linecap="round">
+            <path d="M28 84 L 46 68" />
+            <path d="M30 86 L 20 112" />
+            <path d="M54 104 L 74 92" />
+            <path d="M56 106 L 44 132" />
+          </g>
+          <circle cx="62" cy="48" r="5" fill="#DF6E6E" />
+          <circle cx="72" cy="54" r="4.5" fill="#C84B4B" />
+          <circle cx="64" cy="59" r="4" fill="#E89191" />
+          <circle cx="128" cy="86" r="4.2" fill="#DF6E6E" />
+          <circle cx="136" cy="92" r="3.5" fill="#C84B4B" />
+          <line x1="158" y1="112" x2="158" y2="150" stroke="#DFC384" stroke-width="1.2" />
+          <path d="M158 148 L161.2 156.8 L170 160 L161.2 163.2 L158 172 L154.8 163.2 L146 160 L154.8 156.8 Z" fill="#EAC56A" />
+        </svg>
+
+        <!-- Top-Right Pine Branch & Hanging Ornament -->
+        <svg viewBox="0 0 260 210" fill="none" class="branch branch-right">
+          <path d="M268 20 C 214 34, 158 64, 96 112" stroke="#6F9579" stroke-width="2.5" stroke-linecap="round" />
+          <g stroke="#8FB798" stroke-width="2.2" stroke-linecap="round">
+            <path d="M234 30 L 204 12" />
+            <path d="M232 32 L 240 66" />
+            <path d="M204 42 L 168 24" />
+            <path d="M202 44 L 212 80" />
+            <path d="M174 58 L 136 42" />
+            <path d="M172 60 L 184 96" />
+            <path d="M144 76 L 106 64" />
+            <path d="M142 78 L 154 114" />
+            <path d="M116 96 L 80 88" />
+          </g>
+          <circle cx="192" cy="50" r="4.8" fill="#DF6E6E" />
+          <circle cx="183" cy="57" r="4.2" fill="#C84B4B" />
+          <circle cx="132" cy="84" r="3.8" fill="#E89191" />
+          <line x1="112" y1="98" x2="112" y2="140" stroke="#D5C7B2" stroke-width="1.2" />
+          <circle cx="112" cy="148" r="9" fill="#F7DFDC" stroke="#DF6E6E" stroke-width="1.4" />
+          <circle cx="112" cy="148" r="2.5" fill="#EAC56A" />
+          <path d="M214 106 L216.2 112.2 L222.5 114.5 L216.2 116.8 L214 123 L211.8 116.8 L205.5 114.5 L211.8 112.2 Z" fill="#EAC56A" opacity="0.85" />
+        </svg>
+
+        <!-- Bottom Snowy Pastel Horizon -->
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="snow-hills">
+          <path d="M0 95 C 260 40, 520 135, 840 82 C 1100 38, 1290 95, 1440 72 L 1440 160 L 0 160 Z" fill="#DFECE1" opacity="0.55" />
+          <path d="M0 116 C 320 74, 660 148, 1020 96 C 1220 68, 1360 105, 1440 94 L 1440 160 L 0 160 Z" fill="#F5EDE0" opacity="0.85" />
+        </svg>
+
+        <!-- Gentle Drifting Snow Dots -->
+        <span class="snow-dot" style="left: 7%; width: 6px; height: 6px; background: #FFFFFF; --snow-duration: 15s; --snow-delay: -2s;"></span>
+        <span class="snow-dot" style="left: 16%; width: 5px; height: 5px; background: #F9ECC8; --snow-duration: 18s; --snow-delay: -9s;"></span>
+        <span class="snow-dot" style="left: 28%; width: 7px; height: 7px; background: #FFFFFF; --snow-duration: 14s; --snow-delay: -5s;"></span>
+        <span class="snow-dot" style="left: 41%; width: 4px; height: 4px; background: #DFECE1; --snow-duration: 19s; --snow-delay: -11s;"></span>
+        <span class="snow-dot" style="left: 57%; width: 6px; height: 6px; background: #FFFFFF; --snow-duration: 16s; --snow-delay: -3s;"></span>
+        <span class="snow-dot" style="left: 69%; width: 5px; height: 5px; background: #F9ECC8; --snow-duration: 17s; --snow-delay: -7s;"></span>
+        <span class="snow-dot" style="left: 82%; width: 7px; height: 7px; background: #FFFFFF; --snow-duration: 13s; --snow-delay: -1s;"></span>
+        <span class="snow-dot" style="left: 92%; width: 5px; height: 5px; background: #DFECE1; --snow-duration: 20s; --snow-delay: -13s;"></span>
+      </div>
+
+      <!-- Minimalist Header -->
+      <header class="site-header">
+        <button type="button" id="brand-home-btn" class="brand-btn">
+          คำทำนายคริสต์มาส
+        </button>
+
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="sound-btn"
+          aria-pressed="true"
+          aria-label="ปิดเสียงกระดิ่ง"
+        >
+          <svg id="sound-icon-on" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#6B9377" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="sound-icon-off" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#8A998F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <span id="sound-label" class="sound-label">เสียงกระดิ่ง: เปิด</span>
+        </button>
+      </header>
+
+      <!-- Main Centered Stage -->
+      <main id="main-stage" class="main-stage" data-state="idle">
+        <!-- Idle & Shaking Screen -->
+        <div id="intro-stage" class="intro-stage">
+          <p class="kicker">กล่องข้อความอบอุ่นประจำเทศกาล</p>
+          <h1 class="hero-title">รับคำทำนายคริสต์มาสของคุณ</h1>
+          <p class="hero-subtitle">
+            อธิษฐานในใจเบาๆ แล้วแตะที่รองเท้าคริสต์มาสสีแดงตรงกลางเพื่อเปิดรับข้อความดีๆ สำหรับคุณ
+          </p>
+
+          <div class="boot-wrapper">
+            <!-- Sparkles during shake -->
+            <div id="sparkles-layer" class="sparkles-layer" aria-hidden="true" hidden>
+              <svg viewBox="0 0 320 320" class="sparkles-svg" fill="none">
+                <path class="animate-sparkle-pop" style="transform-origin: 52px 72px;" d="M52 58 L55.5 68.5 L66 72 L55.5 75.5 L52 86 L48.5 75.5 L38 72 L48.5 68.5 Z" fill="#EAC56A" />
+                <path class="animate-sparkle-pop" style="transform-origin: 266px 88px; animation-delay: 90ms;" d="M266 76 L269 85 L278 88 L269 91 L266 100 L263 91 L254 88 L263 85 Z" fill="#DF6E6E" />
+                <path class="animate-sparkle-pop" style="transform-origin: 258px 218px; animation-delay: 160ms;" d="M258 206 L261 215 L270 218 L261 221 L258 230 L255 221 L246 218 L255 215 Z" fill="#EAC56A" />
+                <circle class="animate-sparkle-pop" style="transform-origin: 46px 198px; animation-delay: 120ms;" cx="46" cy="198" r="5" fill="#96B99E" />
+                <circle class="animate-sparkle-pop" style="transform-origin: 160px 26px; animation-delay: 60ms;" cx="160" cy="26" r="4.5" fill="#EAC56A" />
+              </svg>
+            </div>
+
+            <button
+              type="button"
+              id="christmas-boot-btn"
+              class="boot-button"
+              aria-label="กดเพื่อรับคำทาย"
+              data-testid="christmas-boot-button"
+            >
+              <div id="boot-anim-holder" class="boot-svg-holder animate-gentle-float">
+                <svg viewBox="0 0 280 300" class="boot-svg" fill="none" role="img" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bootRedGrad" x1="85" y1="68" x2="210" y2="268" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E16B6B" />
+                      <stop offset="55%" stop-color="#CE5252" />
+                      <stop offset="100%" stop-color="#B84141" />
+                    </linearGradient>
+                    <linearGradient id="cuffCreamGrad" x1="78" y1="36" x2="206" y2="90" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="100%" stop-color="#F6EFE2" />
+                    </linearGradient>
+                    <clipPath id="bootSilhouetteClip">
+                      <path d="M90 76 L194 76 L194 186 C194 214, 180 232, 162 246 L112 272 C76 289, 34 274, 30 238 C26 204, 52 184, 82 178 L90 174 Z" />
+                    </clipPath>
+                  </defs>
+
+                  <!-- Hanging ribbon loop -->
+                  <path d="M188 46 C210 24, 224 44, 200 66" stroke="#7EA688" stroke-width="7" stroke-linecap="round" fill="none" />
+                  <path d="M188 46 C206 30, 217 44, 198 62" stroke="#B2CEB8" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" fill="none" />
+
+                  <!-- Main Red Christmas Boot Body -->
+                  <path d="M90 76 L194 76 L194 186 C194 214, 180 232, 162 246 L112 272 C76 289, 34 274, 30 238 C26 204, 52 184, 82 178 L90 174 Z" fill="url(#bootRedGrad)" stroke="#A93838" stroke-width="2.4" stroke-linejoin="round" />
+
+                  <!-- Nordic Knit Patterns Clipped Inside Boot -->
+                  <g clip-path="url(#bootSilhouetteClip)">
+                    <rect x="82" y="95" width="120" height="24" fill="#B53E3E" opacity="0.55" />
+                    <path d="M84 99 L94 109 L104 99 L114 109 L124 99 L134 109 L144 99 L154 109 L164 99 L174 109 L184 99 L194 109" stroke="#FAF4E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <g fill="#F5D786">
+                      <circle cx="94" cy="115" r="2.2" />
+                      <circle cx="114" cy="115" r="2.2" />
+                      <circle cx="134" cy="115" r="2.2" />
+                      <circle cx="154" cy="115" r="2.2" />
+                      <circle cx="174" cy="115" r="2.2" />
+                      <circle cx="194" cy="115" r="2.2" />
+                    </g>
+                    <rect x="82" y="124" width="120" height="6" fill="#8FB798" opacity="0.9" />
+
+                    <!-- Snowflakes -->
+                    <g stroke="#FFF9EE" stroke-width="2" stroke-linecap="round" opacity="0.92">
+                      <g transform="translate(114 150)">
+                        <line x1="0" y1="-10" x2="0" y2="10" />
+                        <line x1="-9" y1="-5" x2="9" y2="5" />
+                        <line x1="-9" y1="5" x2="9" y2="-5" />
+                        <circle cx="0" cy="0" r="2.2" fill="#F5D786" stroke="none" />
+                      </g>
+                      <g transform="translate(164 150)">
+                        <line x1="0" y1="-10" x2="0" y2="10" />
+                        <line x1="-9" y1="-5" x2="9" y2="5" />
+                        <line x1="-9" y1="5" x2="9" y2="-5" />
+                        <circle cx="0" cy="0" r="2.2" fill="#F5D786" stroke="none" />
+                      </g>
+                      <path d="M139 144 L144 150 L139 156 L134 150 Z" fill="#F7DFDC" stroke="none" />
+                    </g>
+
+                    <!-- Stitched Heel & Toe Patches -->
+                    <circle cx="182" cy="212" r="32" fill="#F7EFE1" opacity="0.92" />
+                    <circle cx="182" cy="212" r="26" fill="none" stroke="#DF6E6E" stroke-width="1.6" stroke-dasharray="4 4" />
+                    <ellipse cx="44" cy="236" rx="34" ry="42" transform="rotate(-14 44 236)" fill="#F7EFE1" opacity="0.94" />
+                    <ellipse cx="44" cy="236" rx="28" ry="35" transform="rotate(-14 44 236)" fill="none" stroke="#8FB798" stroke-width="1.6" stroke-dasharray="4 4" />
+
+                    <!-- Lower Dots -->
+                    <g fill="#FFF9EE" opacity="0.82">
+                      <circle cx="96" cy="242" r="2.6" />
+                      <circle cx="114" cy="249" r="2.6" />
+                      <circle cx="132" cy="242" r="2.6" />
+                      <circle cx="106" cy="230" r="2.2" fill="#F5D786" />
+                      <circle cx="126" cy="227" r="2.2" fill="#F5D786" />
+                    </g>
+
+                    <path d="M95 82 L95 174" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.24" />
+                  </g>
+
+                  <!-- Outer Boot Stroke -->
+                  <path d="M90 76 L194 76 L194 186 C194 214, 180 232, 162 246 L112 272 C76 289, 34 274, 30 238 C26 204, 52 184, 82 178 L90 174 Z" fill="none" stroke="#A93838" stroke-width="2.4" stroke-linejoin="round" />
+
+                  <!-- Fluffy Cream Fleece Cuff -->
+                  <path d="M78 52 C78 40, 88 36, 102 38 C112 32, 126 32, 138 38 C152 32, 168 32, 180 38 C196 36, 206 42, 206 54 L206 72 C206 83, 196 89, 182 87 C170 92, 154 92, 142 86 C130 92, 114 92, 102 86 C88 89, 78 83, 78 72 Z" fill="url(#cuffCreamGrad)" stroke="#DED3C1" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M92 62 Q142 68 192 62" stroke="#E6DBC8" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" />
+
+                  <!-- Holly Sprig & Tiny Golden Bell -->
+                  <g transform="translate(86 70)">
+                    <path d="M0 0 C-14 -12, -22 -4, -18 8 C-10 10, -4 6, 0 0 Z" fill="#7EA688" stroke="#5F866A" stroke-width="1.4" />
+                    <path d="M2 2 C-4 14, 6 24, 16 18 C16 10, 10 4, 2 2 Z" fill="#96B99E" stroke="#5F866A" stroke-width="1.4" />
+                    <circle cx="11" cy="3" r="7.5" fill="#F2CF72" stroke="#CFA544" stroke-width="1.5" />
+                    <path d="M6 5 Q11 8 16 5" stroke="#CFA544" stroke-width="1.3" stroke-linecap="round" />
+                    <circle cx="11" cy="7.5" r="1.4" fill="#CFA544" />
+                    <circle cx="0" cy="-1" r="4.2" fill="#DF6E6E" stroke="#B84141" stroke-width="1.2" />
+                  </g>
+
+                  <!-- Stitched Cream Gift Label Ribbon -->
+                  <g transform="translate(0 2)">
+                    <path d="M42 184 L26 196 L42 208 Z" fill="#EFE5D4" stroke="#D8CBB5" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M238 184 L254 196 L238 208 Z" fill="#EFE5D4" stroke="#D8CBB5" stroke-width="1.5" stroke-linejoin="round" />
+                    <rect x="40" y="174" width="200" height="44" rx="14" fill="#FFFDF9" stroke="#D8CBB5" stroke-width="1.8" />
+                    <rect x="45" y="179" width="190" height="34" rx="10" fill="none" stroke="#DF6E6E" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />
+                    <text
+                      id="boot-ribbon-text"
+                      x="140"
+                      y="202"
+                      text-anchor="middle"
+                      fill="#A13131"
+                      font-size="17"
+                      font-weight="600"
+                      font-family='"IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif'
+                    >
+                      กดเพื่อรับคำทาย
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="boot-shadow" aria-hidden="true"></div>
+              <span id="boot-hint" class="boot-hint">
+                แตะที่รองเท้าคริสต์มาสเพื่อสุ่มคำทำนายของคุณ
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Revealed Fortune Result Screen -->
+        <div id="result-stage" class="result-stage" hidden>
+          <h1 class="sr-only">คำทำนายคริสต์มาสของคุณ</h1>
+          <section
+            id="fortune-section"
+            class="fortune-section animate-card-unfold"
+            aria-live="polite"
+            aria-label="ผลการสุ่มคำทำนาย"
+            data-testid="fortune-result-card"
+          >
+            <article class="fortune-card">
+              <span class="card-dot card-dot-tl" aria-hidden="true"></span>
+              <span class="card-dot card-dot-tr" aria-hidden="true"></span>
+              <span class="card-dot card-dot-bl" aria-hidden="true"></span>
+              <span class="card-dot card-dot-br" aria-hidden="true"></span>
+
+              <div id="fortune-motif" class="motif-holder"></div>
+              <p id="fortune-theme" class="fortune-theme"></p>
+
+              <div class="card-divider" aria-hidden="true">
+                <span class="card-divider-line"></span>
+                <span class="card-divider-diamond"></span>
+                <span class="card-divider-line"></span>
+              </div>
+
+              <div id="fortune-prose" class="fortune-prose"></div>
+
+              <div class="card-signature">
+                <span>สุขสันต์เทศกาลคริสต์มาส</span>
+                <span aria-hidden="true">·</span>
+                <span>ขอให้เป็นวันที่อบอุ่น</span>
+              </div>
+            </article>
+
+            <div class="actions-stack">
+              <div class="primary-actions">
+                <button
+                  type="button"
+                  id="share-fortune-btn"
+                  class="btn btn-secondary"
+                  data-testid="share-fortune-button"
+                >
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#5D8468" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                  <span>แชร์คำทำนายนี้</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="draw-again-btn"
+                  class="btn btn-primary"
+                  data-testid="draw-again-button"
+                >
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg>
+                  <span>สุ่มอีกครั้ง</span>
+                </button>
+              </div>
+
+              <button type="button" id="return-home-btn" class="btn-ghost">
+                กลับหน้าแรก
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Share Fortune Modal (9:16 Preview + Download + Copy Text) -->
+      <div
+        id="share-modal"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="share-modal-title"
+        data-testid="share-fortune-modal"
+        hidden
+      >
+        <div class="modal-panel animate-card-unfold">
+          <div class="modal-header">
+            <div>
+              <h2 id="share-modal-title" class="modal-title">แชร์คำทำนายนี้</h2>
+              <p class="modal-subtitle">
+                ภาพการ์ดแนวตั้งเต็มจอ 9:16 สำหรับสตอรี่และโซเชียลมีเดีย
+              </p>
+            </div>
+            <button
+              type="button"
+              id="share-modal-close"
+              class="modal-close"
+              aria-label="ปิดหน้าต่างแชร์"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="preview-wrap">
+            <div class="preview-frame">
+              <div id="share-preview-loading" class="preview-loading">
+                กำลังสร้างภาพการ์ด 9:16...
+              </div>
+              <img
+                id="share-preview-img"
+                class="preview-img"
+                alt="ตัวอย่างการ์ดคำทำนายคริสต์มาส 9:16"
+                data-testid="share-preview-image"
+                hidden
+              />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              id="download-card-btn"
+              class="btn btn-primary"
+              data-testid="download-card-button"
+            >
+              <svg id="download-icon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <svg id="download-check-icon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="download-btn-text">ดาวน์โหลดภาพการ์ด (9:16)</span>
+            </button>
+
+            <button
+              type="button"
+              id="copy-fortune-btn"
+              class="btn btn-secondary"
+              data-testid="copy-fortune-button"
+            >
+              <svg id="copy-icon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#567363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg id="copy-check-icon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#4B8561" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="copy-btn-text">คัดลอกข้อความคำทำนาย</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Whisper-Quiet Minimalist Footer -->
+      <footer class="site-footer">
+        <span>เทศกาลแห่งความอบอุ่นและความหวัง</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ========================
+         * 1. Fortune Data & Logic
+         * ======================== */
+        var SHAKE_DURATION_MS = 820;
+        var SHARE_CARD_WIDTH = 1080;
+        var SHARE_CARD_HEIGHT = 1920;
+
+        var FORTUNES = [
+          {
+            id: 1,
+            theme: 'เส้นทางแห่งความฝัน',
+            text:
+              'คุณคือผู้โชคดีที่ได้รับโอกาสครั้งสำคัญ ให้ก้าวสู่เส้นทางแห่งความฝัน\n' +
+              'เส้นทางที่มีเพียงคุณเท่านั้นที่สร้างได้ทุกลมหายใจคือบทใหม่ที่รอให้คุณเติมเต็มด้วยความกล้าหาญและความมุ่งมั่น',
+            motif: 'star',
+          },
+          {
+            id: 2,
+            theme: 'การพักผ่อนและรักตัวเอง',
+            text:
+              'โลกอยากเห็นเธอมีความสุขไม่ใช่แค่เป็นที่พึ่ง โลกอยากเห็นเธอได้หยุดพักบ้างเพื่อจะได้มีพลังและเวลากลับมารักตัวเองกลับมาเข้าใจตัวเอง',
+            motif: 'pine',
+          },
+          {
+            id: 3,
+            theme: 'ความรักที่ผลิบาน',
+            text: 'ความรักกำลังผลิบาน จะมีคนเอาใจใส่ ดูแลความรู้สึกคุณเป็นพิเศษ',
+            motif: 'heart',
+          },
+          {
+            id: 4,
+            theme: 'แสงสว่างในหัวใจ',
+            text:
+              'แม้ในคืนที่มืดมน หัวใจของเรายังคงมีพลังที่จะบานสะพรั่ง ขอให้ทุกความฝันของคุณกลายเป็นความจริงและทุกน้ำตากลายเป็นแสงสว่างที่งดงามกว่าดาวใดในฟากฟ้า',
+            motif: 'moon',
+          },
+        ];
+
+        function formatFortuneLines(text) {
+          return text
+            .split('\n')
+            .map(function (line) {
+              return line.trim();
+            })
+            .filter(function (line) {
+              return line.length > 0;
+            });
+        }
+
+        function pickRandomFortune(previousId) {
+          var candidates =
+            previousId !== null && FORTUNES.length > 1
+              ? FORTUNES.filter(function (item) {
+                  return item.id !== previousId;
+                })
+              : FORTUNES;
+          var index = Math.floor(Math.random() * candidates.length);
+          return candidates[index];
+        }
+
+        function buildShareText(fortune) {
+          var body = formatFortuneLines(fortune.text).join('\n');
+          return (
+            'คำทำนายคริสต์มาส · ' +
+            fortune.theme +
+            '\n\n"' +
+            body +
+            '"\n\nสุขสันต์เทศกาลคริสต์มาส ขอให้เป็นวันที่อบอุ่น'
+          );
+        }
+
+        /* ========================
+         * 2. Web Audio Festive Chime
+         * ======================== */
+        var sharedAudioCtx = null;
+
+        function getAudioContext() {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!sharedAudioCtx) {
+            sharedAudioCtx = new AudioCtx();
+          }
+          if (sharedAudioCtx.state === 'suspended') {
+            sharedAudioCtx.resume().catch(function () {});
+          }
+          return sharedAudioCtx;
+        }
+
+        function playTone(ctx, freq, startOffset, duration, peakGain) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          var now = ctx.currentTime + startOffset;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        function playShakeJingle(enabled) {
+          if (!enabled) return;
+          try {
+            var ctx = getAudioContext();
+            if (!ctx) return;
+            playTone(ctx, 1046.5, 0.0, 0.16, 0.045);
+            playTone(ctx, 1318.5, 0.12, 0.16, 0.04);
+            playTone(ctx, 1568.0, 0.24, 0.22, 0.04);
+          } catch (e) {
+            // Gracefully ignore audio errors
+          }
+        }
+
+        function playRevealChime(enabled) {
+          if (!enabled) return;
+          try {
+            var ctx = getAudioContext();
+            if (!ctx) return;
+            playTone(ctx, 783.99, 0.0, 0.35, 0.045);
+            playTone(ctx, 1046.5, 0.09, 0.45, 0.05);
+            playTone(ctx, 1318.5, 0.18, 0.55, 0.04);
+          } catch (e) {
+            // Gracefully ignore audio errors
+          }
+        }
+
+        /* ========================
+         * 3. Inline Motif SVG Markup
+         * ======================== */
+        function getMotifSvgMarkup(motif) {
+          if (motif === 'star') {
+            return (
+              '<svg viewBox="0 0 36 36" class="motif-svg" fill="none" aria-hidden="true">' +
+              '<path d="M18 4 L21.4 14.6 L32 18 L21.4 21.4 L18 32 L14.6 21.4 L4 18 L14.6 14.6 Z" fill="#F3D078" stroke="#CFA445" stroke-width="1.4" stroke-linejoin="round" />' +
+              '<circle cx="18" cy="18" r="2.2" fill="#FFFDF9" />' +
+              '</svg>'
+            );
+          }
+          if (motif === 'pine') {
+            return (
+              '<svg viewBox="0 0 36 36" class="motif-svg" fill="none" aria-hidden="true">' +
+              '<path d="M18 5 L27 17 H22 L29 26 H7 L14 17 H9 L18 5 Z" fill="#96B99E" stroke="#5D8468" stroke-width="1.4" stroke-linejoin="round" />' +
+              '<rect x="16" y="26" width="4" height="5" rx="1" fill="#C49A6C" />' +
+              '<circle cx="18" cy="5" r="2.2" fill="#EAC56A" />' +
+              '</svg>'
+            );
+          }
+          if (motif === 'heart') {
+            return (
+              '<svg viewBox="0 0 36 36" class="motif-svg" fill="none" aria-hidden="true">' +
+              '<path d="M18 29.5 C18 29.5 6.5 22 6.5 13.8 C6.5 9.8 9.6 7 13.2 7 C15.4 7 17.1 8.1 18 9.8 C18.9 8.1 20.6 7 22.8 7 C26.4 7 29.5 9.8 29.5 13.8 C29.5 22 18 29.5 18 29.5 Z" fill="#E78B8B" stroke="#C84B4B" stroke-width="1.4" stroke-linejoin="round" />' +
+              '<circle cx="13" cy="12.5" r="1.6" fill="#FFF8F5" opacity="0.85" />' +
+              '</svg>'
+            );
+          }
+          return (
+            '<svg viewBox="0 0 36 36" class="motif-svg" fill="none" aria-hidden="true">' +
+            '<path d="M23.5 24.5 C17.2 24.5 12.2 19.5 12.2 13.2 C12.2 10.6 13.1 8.2 14.6 6.3 C9.6 7.4 6 11.9 6 17.2 C6 23.4 11 28.4 17.2 28.4 C21.8 28.4 25.8 25.6 27.5 21.6 C26.3 23.4 25 24.5 23.5 24.5 Z" fill="#F3D078" stroke="#CFA445" stroke-width="1.4" stroke-linejoin="round" />' +
+            '<path d="M25 9 L26.3 12.2 L29.5 13.5 L26.3 14.8 L25 18 L23.7 14.8 L20.5 13.5 L23.7 12.2 Z" fill="#DF6E6E" />' +
+            '</svg>'
+          );
+        }
+
+        /* ========================
+         * 4. 9:16 Share Card Canvas Renderer
+         * ======================== */
+        function segmentThaiWords(text) {
+          if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+            var segmenter = new Intl.Segmenter('th', { granularity: 'word' });
+            return Array.from(segmenter.segment(text), function (entry) {
+              return entry.segment;
+            });
+          }
+          return Array.from(text);
+        }
+
+        function wrapThaiParagraphs(text, maxWidth, measureWidth) {
+          return formatFortuneLines(text).map(function (paragraph) {
+            var words = segmentThaiWords(paragraph);
+            var lines = [];
+            var currentLine = '';
+
+            for (var i = 0; i < words.length; i++) {
+              var token = words[i];
+              if (currentLine.length === 0 && /^\s+$/.test(token)) {
+                continue;
+              }
+
+              var candidate = currentLine + token;
+              if (measureWidth(candidate.trimEnd()) <= maxWidth) {
+                currentLine = candidate;
+              } else if (currentLine.trim().length > 0) {
+                lines.push(currentLine.trimEnd());
+                currentLine = token.trimStart();
+              } else {
+                var chars = Array.from(token);
+                var chunk = '';
+                for (var c = 0; c < chars.length; c++) {
+                  if (measureWidth(chunk + chars[c]) <= maxWidth || chunk.length === 0) {
+                    chunk += chars[c];
+                  } else {
+                    lines.push(chunk);
+                    chunk = chars[c];
+                  }
+                }
+                currentLine = chunk;
+              }
+            }
+
+            if (currentLine.trim().length > 0) {
+              lines.push(currentLine.trimEnd());
+            }
+            return lines;
+          });
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        function drawFourPointStar(ctx, cx, cy, outerR, innerR, fill, stroke) {
+          ctx.beginPath();
+          for (var i = 0; i < 8; i++) {
+            var angle = (i * Math.PI) / 4 - Math.PI / 2;
+            var radius = i % 2 === 0 ? outerR : innerR;
+            var px = cx + Math.cos(angle) * radius;
+            var py = cy + Math.sin(angle) * radius;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+        }
+
+        function drawPineBranch(ctx, mirrored) {
+          ctx.save();
+          if (mirrored) {
+            ctx.translate(SHARE_CARD_WIDTH, 0);
+            ctx.scale(-1, 1);
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(-20, 46);
+          ctx.bezierCurveTo(110, 74, 240, 148, 390, 265);
+          ctx.strokeStyle = '#6F9579';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          ctx.strokeStyle = '#8FB798';
+          ctx.lineWidth = 5;
+          var needles = [
+            [54, 65, 118, 22],
+            [58, 70, 40, 152],
+            [120, 92, 198, 48],
+            [126, 98, 100, 188],
+            [194, 130, 282, 92],
+            [200, 136, 166, 226],
+            [264, 174, 356, 148],
+            [270, 180, 242, 272],
+            [330, 220, 418, 204],
+            [336, 226, 316, 306],
+          ];
+          for (var i = 0; i < needles.length; i++) {
+            ctx.beginPath();
+            ctx.moveTo(needles[i][0], needles[i][1]);
+            ctx.lineTo(needles[i][2], needles[i][3]);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(10, 160);
+          ctx.bezierCurveTo(85, 195, 145, 250, 206, 326);
+          ctx.strokeStyle = '#A8C7AF';
+          ctx.lineWidth = 4.5;
+          ctx.stroke();
+
+          var berries = [
+            [142, 108, 12, '#DF6E6E'],
+            [164, 122, 11, '#C84B4B'],
+            [146, 134, 9.5, '#E89191'],
+            [296, 196, 10, '#DF6E6E'],
+            [314, 210, 8.5, '#C84B4B'],
+          ];
+          for (var b = 0; b < berries.length; b++) {
+            ctx.beginPath();
+            ctx.arc(berries[b][0], berries[b][1], berries[b][2], 0, Math.PI * 2);
+            ctx.fillStyle = berries[b][3];
+            ctx.fill();
+          }
+
+          if (!mirrored) {
+            ctx.beginPath();
+            ctx.moveTo(368, 252);
+            ctx.lineTo(368, 344);
+            ctx.strokeStyle = '#DFC384';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            drawFourPointStar(ctx, 368, 368, 28, 8, '#EAC56A');
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(324, 228);
+            ctx.lineTo(324, 332);
+            ctx.strokeStyle = '#D5C7B2';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(324, 352, 22, 0, Math.PI * 2);
+            ctx.fillStyle = '#F7DFDC';
+            ctx.fill();
+            ctx.strokeStyle = '#DF6E6E';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(324, 352, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#EAC56A';
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        function drawMotif(ctx, motif, cx, cy) {
+          ctx.save();
+          if (motif === 'star') {
+            drawFourPointStar(ctx, cx, cy, 42, 12, '#F3D078', '#CFA445');
+            ctx.beginPath();
+            ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFDF9';
+            ctx.fill();
+          } else if (motif === 'pine') {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - 38);
+            ctx.lineTo(cx + 28, cy - 2);
+            ctx.lineTo(cx + 12, cy - 2);
+            ctx.lineTo(cx + 34, cy + 26);
+            ctx.lineTo(cx - 34, cy + 26);
+            ctx.lineTo(cx - 12, cy - 2);
+            ctx.lineTo(cx - 28, cy - 2);
+            ctx.closePath();
+            ctx.fillStyle = '#96B99E';
+            ctx.fill();
+            ctx.strokeStyle = '#5D8468';
+            ctx.lineWidth = 3.5;
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            drawRoundedRect(ctx, cx - 6, cy + 26, 12, 15, 3);
+            ctx.fillStyle = '#C49A6C';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(cx, cy - 38, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#EAC56A';
+            ctx.fill();
+          } else if (motif === 'heart') {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + 34);
+            ctx.bezierCurveTo(cx - 42, cy + 8, cx - 44, cy - 30, cx - 18, cy - 34);
+            ctx.bezierCurveTo(cx - 6, cy - 36, cx, cy - 24, cx, cy - 20);
+            ctx.bezierCurveTo(cx, cy - 24, cx + 6, cy - 36, cx + 18, cy - 34);
+            ctx.bezierCurveTo(cx + 44, cy - 30, cx + 42, cy + 8, cx, cy + 34);
+            ctx.closePath();
+            ctx.fillStyle = '#E78B8B';
+            ctx.fill();
+            ctx.strokeStyle = '#C84B4B';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(cx - 4, cy + 4, 30, 0.35 * Math.PI, 1.72 * Math.PI, false);
+            ctx.arc(cx + 12, cy - 8, 25, 1.48 * Math.PI, 0.56 * Math.PI, true);
+            ctx.closePath();
+            ctx.fillStyle = '#F3D078';
+            ctx.fill();
+            ctx.strokeStyle = '#CFA445';
+            ctx.lineWidth = 3.5;
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            drawFourPointStar(ctx, cx + 22, cy - 16, 13, 4, '#DF6E6E');
+          }
+          ctx.restore();
+        }
+
+        function drawMiniBootEmblem(ctx, cx, cy) {
+          ctx.save();
+          ctx.translate(cx - 38, cy - 42);
+          ctx.scale(0.32, 0.32);
+
+          ctx.beginPath();
+          ctx.moveTo(90, 76);
+          ctx.lineTo(194, 76);
+          ctx.lineTo(194, 186);
+          ctx.bezierCurveTo(194, 214, 180, 232, 162, 246);
+          ctx.lineTo(112, 272);
+          ctx.bezierCurveTo(76, 289, 34, 274, 30, 238);
+          ctx.bezierCurveTo(26, 204, 52, 184, 82, 178);
+          ctx.lineTo(90, 174);
+          ctx.closePath();
+          ctx.fillStyle = '#D35656';
+          ctx.fill();
+          ctx.strokeStyle = '#A93838';
+          ctx.lineWidth = 6;
+          ctx.stroke();
+
+          ctx.fillStyle = '#8FB798';
+          ctx.fillRect(92, 120, 100, 14);
+
+          drawRoundedRect(ctx, 78, 40, 128, 44, 18);
+          ctx.fillStyle = '#FFFDF9';
+          ctx.fill();
+          ctx.strokeStyle = '#DED3C1';
+          ctx.lineWidth = 6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(98, 74, 14, 0, Math.PI * 2);
+          ctx.fillStyle = '#F2CF72';
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function generateShareCardDataUrl(fortune) {
+          var fontReady =
+            document.fonts && document.fonts.ready
+              ? document.fonts.ready.catch(function () {})
+              : Promise.resolve();
+
+          return fontReady.then(function () {
+            var canvas = document.createElement('canvas');
+            canvas.width = SHARE_CARD_WIDTH;
+            canvas.height = SHARE_CARD_HEIGHT;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return '';
+
+            // 1. Background
+            ctx.fillStyle = '#FCF8F1';
+            ctx.fillRect(0, 0, SHARE_CARD_WIDTH, SHARE_CARD_HEIGHT);
+
+            var radial = ctx.createRadialGradient(
+              SHARE_CARD_WIDTH * 0.5,
+              SHARE_CARD_HEIGHT * 0.45,
+              60,
+              SHARE_CARD_WIDTH * 0.5,
+              SHARE_CARD_HEIGHT * 0.5,
+              1080
+            );
+            radial.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+            radial.addColorStop(0.58, 'rgba(252, 248, 241, 0.4)');
+            radial.addColorStop(1, 'rgba(245, 237, 224, 0.72)');
+            ctx.fillStyle = radial;
+            ctx.fillRect(0, 0, SHARE_CARD_WIDTH, SHARE_CARD_HEIGHT);
+
+            // 2. Soft snow dots
+            var snowDots = [
+              [130, 440, 9, '#FFFFFF'],
+              [940, 500, 10, '#F9ECC8'],
+              [180, 1460, 8, '#DFECE1'],
+              [910, 1400, 9, '#FFFFFF'],
+              [250, 350, 7, '#F9ECC8'],
+              [830, 380, 7, '#FFFFFF'],
+              [110, 960, 7, '#FFFFFF'],
+              [970, 920, 8, '#DFECE1'],
+            ];
+            for (var s = 0; s < snowDots.length; s++) {
+              ctx.beginPath();
+              ctx.arc(snowDots[s][0], snowDots[s][1], snowDots[s][2], 0, Math.PI * 2);
+              ctx.fillStyle = snowDots[s][3];
+              ctx.fill();
+            }
+
+            // 3. Top pine branches
+            drawPineBranch(ctx, false);
+            drawPineBranch(ctx, true);
+
+            // 4. Bottom snowy hills
+            ctx.beginPath();
+            ctx.moveTo(0, 1730);
+            ctx.bezierCurveTo(260, 1650, 540, 1790, 820, 1710);
+            ctx.bezierCurveTo(960, 1670, 1030, 1715, 1080, 1695);
+            ctx.lineTo(1080, 1920);
+            ctx.lineTo(0, 1920);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(223, 236, 225, 0.65)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(0, 1785);
+            ctx.bezierCurveTo(310, 1720, 680, 1835, 1080, 1755);
+            ctx.lineTo(1080, 1920);
+            ctx.lineTo(0, 1920);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(245, 237, 224, 0.92)';
+            ctx.fill();
+
+            // 5. Top brand header
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#567363';
+            ctx.font = '500 32px "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif';
+            ctx.fillText('คำทำนายคริสต์มาส', SHARE_CARD_WIDTH / 2, 315);
+
+            // 6. Central white stationery card
+            var cardX = 96;
+            var cardW = SHARE_CARD_WIDTH - cardX * 2;
+            var cardY = 420;
+            var cardH = 1040;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(43, 71, 57, 0.08)';
+            ctx.shadowBlur = 52;
+            ctx.shadowOffsetY = 18;
+            drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 48);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.restore();
+
+            drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 48);
+            ctx.strokeStyle = '#E5DDD0';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Corner dots
+            var cornerDots = [
+              [cardX + 42, cardY + 42, '#DFECE1'],
+              [cardX + cardW - 42, cardY + 42, '#F7DFDC'],
+              [cardX + 42, cardY + cardH - 42, '#F9ECC8'],
+              [cardX + cardW - 42, cardY + cardH - 42, '#DFECE1'],
+            ];
+            for (var d = 0; d < cornerDots.length; d++) {
+              ctx.beginPath();
+              ctx.arc(cornerDots[d][0], cornerDots[d][1], 8, 0, Math.PI * 2);
+              ctx.fillStyle = cornerDots[d][2];
+              ctx.fill();
+            }
+
+            // 7. Motif & Theme (no fortune numbering)
+            drawMotif(ctx, fortune.motif, SHARE_CARD_WIDTH / 2, cardY + 135);
+
+            ctx.fillStyle = '#567363';
+            ctx.font = '500 34px "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif';
+            ctx.fillText(fortune.theme, SHARE_CARD_WIDTH / 2, cardY + 235);
+
+            var divY = cardY + 298;
+            ctx.beginPath();
+            ctx.moveTo(SHARE_CARD_WIDTH / 2 - 140, divY);
+            ctx.lineTo(SHARE_CARD_WIDTH / 2 - 22, divY);
+            ctx.moveTo(SHARE_CARD_WIDTH / 2 + 22, divY);
+            ctx.lineTo(SHARE_CARD_WIDTH / 2 + 140, divY);
+            ctx.strokeStyle = '#E7DFD1';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(SHARE_CARD_WIDTH / 2, divY);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = '#EAC56A';
+            ctx.fillRect(-7, -7, 14, 14);
+            ctx.restore();
+
+            // 8. Wrapped Thai fortune prose
+            var textAreaTop = cardY + 350;
+            var textAreaBottom = cardY + cardH - 180;
+            var textMaxW = cardW - 144;
+            var fontSize = fortune.text.length > 120 ? 44 : 48;
+            var lineHeight = Math.round(fontSize * 1.88);
+            var paragraphGap = 36;
+
+            ctx.font = '500 ' + fontSize + 'px "Noto Serif Thai", Georgia, serif';
+            ctx.fillStyle = '#2B4739';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            var wrappedParagraphs = wrapThaiParagraphs(fortune.text, textMaxW, function (str) {
+              return ctx.measureText(str).width;
+            });
+
+            var totalLines = wrappedParagraphs.reduce(function (sum, p) {
+              return sum + p.length;
+            }, 0);
+            var totalTextHeight =
+              totalLines * lineHeight + Math.max(0, wrappedParagraphs.length - 1) * paragraphGap;
+            var cursorY =
+              textAreaTop + (textAreaBottom - textAreaTop - totalTextHeight) / 2 + lineHeight / 2;
+
+            wrappedParagraphs.forEach(function (lines, pIndex) {
+              for (var l = 0; l < lines.length; l++) {
+                ctx.fillText(lines[l], SHARE_CARD_WIDTH / 2, cursorY);
+                cursorY += lineHeight;
+              }
+              if (pIndex < wrappedParagraphs.length - 1) {
+                cursorY += paragraphGap;
+              }
+            });
+
+            // 9. Card footer signature
+            ctx.beginPath();
+            ctx.moveTo(cardX + 96, cardY + cardH - 134);
+            ctx.lineTo(cardX + cardW - 96, cardY + cardH - 134);
+            ctx.strokeStyle = '#F0E9DC';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#6B8576';
+            ctx.font = '400 28px "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif';
+            ctx.fillText('สุขสันต์เทศกาลคริสต์มาส  ·  ขอให้เป็นวันที่อบอุ่น', SHARE_CARD_WIDTH / 2, cardY + cardH - 76);
+
+            // 10. Mini Christmas boot & bottom caption
+            drawMiniBootEmblem(ctx, SHARE_CARD_WIDTH / 2, 1618);
+
+            ctx.fillStyle = '#7B9082';
+            ctx.font = '400 28px "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif';
+            ctx.fillText('เทศกาลแห่งความอบอุ่นและความหวัง', SHARE_CARD_WIDTH / 2, 1790);
+
+            return canvas.toDataURL('image/png');
+          });
+        }
+
+        function downloadDataUrl(dataUrl, filename) {
+          var link = document.createElement('a');
+          link.href = dataUrl;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        function copyTextToClipboard(text) {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(text).then(
+              function () {
+                return true;
+              },
+              function () {
+                return fallbackCopy(text);
+              }
+            );
+          }
+          return Promise.resolve(fallbackCopy(text));
+        }
+
+        function fallbackCopy(text) {
+          try {
+            var textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.pointerEvents = 'none';
+            document.body.appendChild(textarea);
+            textarea.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            return ok;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        /* ========================
+         * 5. Application State & DOM Wiring
+         * ======================== */
+        var state = {
+          phase: 'idle', // 'idle' | 'shaking' | 'revealed'
+          currentFortune: null,
+          soundEnabled: true,
+          isShareOpen: false,
+          previewUrl: null,
+          shakeTimer: null,
+          copyTimer: null,
+          downloadTimer: null,
+        };
+
+        var mainStage = document.getElementById('main-stage');
+        var introStage = document.getElementById('intro-stage');
+        var resultStage = document.getElementById('result-stage');
+        var fortuneSection = document.getElementById('fortune-section');
+        var fortuneMotifEl = document.getElementById('fortune-motif');
+        var fortuneThemeEl = document.getElementById('fortune-theme');
+        var fortuneProseEl = document.getElementById('fortune-prose');
+
+        var brandHomeBtn = document.getElementById('brand-home-btn');
+        var soundToggleBtn = document.getElementById('sound-toggle-btn');
+        var soundIconOn = document.getElementById('sound-icon-on');
+        var soundIconOff = document.getElementById('sound-icon-off');
+        var soundLabel = document.getElementById('sound-label');
+
+        var bootBtn = document.getElementById('christmas-boot-btn');
+        var bootAnimHolder = document.getElementById('boot-anim-holder');
+        var bootRibbonText = document.getElementById('boot-ribbon-text');
+        var bootHint = document.getElementById('boot-hint');
+        var sparklesLayer = document.getElementById('sparkles-layer');
+
+        var shareFortuneBtn = document.getElementById('share-fortune-btn');
+        var drawAgainBtn = document.getElementById('draw-again-btn');
+        var returnHomeBtn = document.getElementById('return-home-btn');
+
+        var shareModal = document.getElementById('share-modal');
+        var shareModalClose = document.getElementById('share-modal-close');
+        var sharePreviewLoading = document.getElementById('share-preview-loading');
+        var sharePreviewImg = document.getElementById('share-preview-img');
+        var downloadCardBtn = document.getElementById('download-card-btn');
+        var downloadIcon = document.getElementById('download-icon');
+        var downloadCheckIcon = document.getElementById('download-check-icon');
+        var downloadBtnText = document.getElementById('download-btn-text');
+        var copyFortuneBtn = document.getElementById('copy-fortune-btn');
+        var copyIcon = document.getElementById('copy-icon');
+        var copyCheckIcon = document.getElementById('copy-check-icon');
+        var copyBtnText = document.getElementById('copy-btn-text');
+
+        function clearShakeTimer() {
+          if (state.shakeTimer !== null) {
+            window.clearTimeout(state.shakeTimer);
+            state.shakeTimer = null;
+          }
+        }
+
+        function setCopyFeedback(active) {
+          copyIcon.hidden = active;
+          copyCheckIcon.hidden = !active;
+          copyBtnText.textContent = active ? 'คัดลอกข้อความแล้ว' : 'คัดลอกข้อความคำทำนาย';
+        }
+
+        function setDownloadFeedback(active) {
+          downloadIcon.hidden = active;
+          downloadCheckIcon.hidden = !active;
+          downloadBtnText.textContent = active
+            ? 'บันทึกภาพ 9:16 เรียบร้อยแล้ว'
+            : 'ดาวน์โหลดภาพการ์ด (9:16)';
+        }
+
+        function updateSoundUi() {
+          soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+          soundToggleBtn.setAttribute(
+            'aria-label',
+            state.soundEnabled ? 'ปิดเสียงกระดิ่ง' : 'เปิดเสียงกระดิ่ง'
+          );
+          soundIconOn.hidden = !state.soundEnabled;
+          soundIconOff.hidden = state.soundEnabled;
+          soundLabel.textContent = state.soundEnabled ? 'เสียงกระดิ่ง: เปิด' : 'เสียงกระดิ่ง: ปิด';
+        }
+
+        function renderFortuneCard(fortune) {
+          fortuneMotifEl.innerHTML = getMotifSvgMarkup(fortune.motif);
+          fortuneThemeEl.textContent = fortune.theme;
+
+          fortuneProseEl.innerHTML = '';
+          formatFortuneLines(fortune.text).forEach(function (line) {
+            var p = document.createElement('p');
+            p.textContent = line;
+            fortuneProseEl.appendChild(p);
+          });
+
+          // Retrigger unfold animation cleanly
+          fortuneSection.classList.remove('animate-card-unfold');
+          void fortuneSection.offsetWidth;
+          fortuneSection.classList.add('animate-card-unfold');
+        }
+
+        function setPhase(nextPhase) {
+          state.phase = nextPhase;
+          mainStage.setAttribute('data-state', nextPhase);
+
+          if (nextPhase === 'idle') {
+            introStage.hidden = false;
+            resultStage.hidden = true;
+            bootBtn.disabled = false;
+            bootBtn.classList.remove('is-shaking');
+            sparklesLayer.hidden = true;
+            bootRibbonText.textContent = 'กดเพื่อรับคำทาย';
+            bootHint.textContent = 'แตะที่รองเท้าคริสต์มาสเพื่อสุ่มคำทำนายของคุณ';
+            bootAnimHolder.classList.remove('animate-boot-shake');
+            bootAnimHolder.classList.add('animate-gentle-float');
+          } else if (nextPhase === 'shaking') {
+            introStage.hidden = false;
+            resultStage.hidden = true;
+            bootBtn.disabled = true;
+            bootBtn.classList.add('is-shaking');
+            bootRibbonText.textContent = 'กำลังเปิดคำทาย...';
+            bootHint.textContent = 'กำลังเขย่ารองเท้าแห่งความโชคดี...';
+
+            // Restart shake & sparkles animations reliably
+            bootAnimHolder.classList.remove('animate-gentle-float', 'animate-boot-shake');
+            void bootAnimHolder.offsetWidth;
+            bootAnimHolder.classList.add('animate-boot-shake');
+
+            sparklesLayer.hidden = true;
+            void sparklesLayer.offsetWidth;
+            sparklesLayer.hidden = false;
+          } else if (nextPhase === 'revealed') {
+            introStage.hidden = true;
+            resultStage.hidden = false;
+            bootBtn.disabled = false;
+            bootBtn.classList.remove('is-shaking');
+            sparklesLayer.hidden = true;
+          }
+        }
+
+        function closeShareModal() {
+          state.isShareOpen = false;
+          shareModal.hidden = true;
+          if (state.copyTimer) {
+            window.clearTimeout(state.copyTimer);
+            state.copyTimer = null;
+          }
+          if (state.downloadTimer) {
+            window.clearTimeout(state.downloadTimer);
+            state.downloadTimer = null;
+          }
+          setCopyFeedback(false);
+          setDownloadFeedback(false);
+        }
+
+        function openShareModal() {
+          if (!state.currentFortune) return;
+          var targetFortune = state.currentFortune;
+
+          state.isShareOpen = true;
+          state.previewUrl = null;
+          setCopyFeedback(false);
+          setDownloadFeedback(false);
+
+          sharePreviewLoading.hidden = false;
+          sharePreviewImg.hidden = true;
+          downloadCardBtn.disabled = true;
+          shareModal.hidden = false;
+
+          generateShareCardDataUrl(targetFortune).then(function (url) {
+            if (!state.isShareOpen || state.currentFortune !== targetFortune) return;
+            state.previewUrl = url;
+            sharePreviewImg.src = url;
+            sharePreviewImg.alt =
+              'ตัวอย่างการ์ดคำทำนายคริสต์มาส 9:16 ' + targetFortune.theme;
+            sharePreviewLoading.hidden = true;
+            sharePreviewImg.hidden = false;
+            downloadCardBtn.disabled = false;
+          });
+        }
+
+        function handleDrawFortune() {
+          if (state.phase === 'shaking') return;
+
+          clearShakeTimer();
+          closeShareModal();
+
+          var previousId = state.currentFortune ? state.currentFortune.id : null;
+          setPhase('shaking');
+          playShakeJingle(state.soundEnabled);
+
+          state.shakeTimer = window.setTimeout(function () {
+            var nextFortune = pickRandomFortune(previousId);
+            state.currentFortune = nextFortune;
+            renderFortuneCard(nextFortune);
+            setPhase('revealed');
+            playRevealChime(state.soundEnabled);
+            state.shakeTimer = null;
+          }, SHAKE_DURATION_MS);
+        }
+
+        function handleReturnHome() {
+          clearShakeTimer();
+          closeShareModal();
+          setPhase('idle');
+        }
+
+        /* ========================
+         * 6. Event Listeners
+         * ======================== */
+        brandHomeBtn.addEventListener('click', handleReturnHome);
+        returnHomeBtn.addEventListener('click', handleReturnHome);
+        bootBtn.addEventListener('click', handleDrawFortune);
+        drawAgainBtn.addEventListener('click', handleDrawFortune);
+        shareFortuneBtn.addEventListener('click', openShareModal);
+        shareModalClose.addEventListener('click', closeShareModal);
+
+        soundToggleBtn.addEventListener('click', function () {
+          state.soundEnabled = !state.soundEnabled;
+          updateSoundUi();
+        });
+
+        shareModal.addEventListener('click', function (event) {
+          if (event.target === shareModal) {
+            closeShareModal();
+          }
+        });
+
+        window.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && state.isShareOpen) {
+            closeShareModal();
+          }
+        });
+
+        downloadCardBtn.addEventListener('click', function () {
+          if (!state.currentFortune) return;
+          var promise = state.previewUrl
+            ? Promise.resolve(state.previewUrl)
+            : generateShareCardDataUrl(state.currentFortune);
+
+          promise.then(function (url) {
+            state.previewUrl = url;
+            downloadDataUrl(url, 'christmas-fortune-9x16.png');
+            setDownloadFeedback(true);
+            if (state.downloadTimer) window.clearTimeout(state.downloadTimer);
+            state.downloadTimer = window.setTimeout(function () {
+              setDownloadFeedback(false);
+              state.downloadTimer = null;
+            }, 2400);
+          });
+        });
+
+        copyFortuneBtn.addEventListener('click', function () {
+          if (!state.currentFortune) return;
+          copyTextToClipboard(buildShareText(state.currentFortune)).then(function (ok) {
+            if (!ok) return;
+            setCopyFeedback(true);
+            if (state.copyTimer) window.clearTimeout(state.copyTimer);
+            state.copyTimer = window.setTimeout(function () {
+              setCopyFeedback(false);
+              state.copyTimer = null;
+            }, 2400);
+          });
+        });
+
+        updateSoundUi();
+      })();
+    </script>
   </body>
 </html>
-
